@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Spark
+metastore_db/
+spark-warehouse/
+derby.log
+
+# Data (only data/samples is committed)
+data/raw/
+data/staged/
+data/curated/
+data/rejected/
+
+# Neo4j
+neo4j/data/
+neo4j/logs/
+neo4j/import/
+neo4j/plugins/
+
+# Local jars cache
+jars/
+
+# Env / secrets
+.env
+.env.local
+*.pem
+*.key
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# MinIO
+minio-data/
+
+# Deck build artifacts (regenerable from deck/build_deck.js)
+deck/node_modules/
+deck/AltData-KG-Semiconductors.pdf
+deck/slide-*.jpg
+~$AltData-KG-Semiconductors.pptx
+.env

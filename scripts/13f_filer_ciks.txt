@@ -1,0 +1,22 @@
+# Top institutional 13F filers (CIK). One per line.
+# Add or remove to scope which holders' positions you want to track.
+0001067983  # Berkshire Hathaway
+0000093751  # Vanguard Group
+0000102909  # BlackRock
+0000314331  # State Street
+0001364742  # Capital World Investors
+0000895421  # Fidelity Management & Research
+0000354204  # Wellington Management
+0000820027  # T Rowe Price
+0001037389  # Renaissance Technologies
+0001364742  # Citadel Advisors
+0001423053  # Bridgewater Associates
+0001423053  # AQR Capital Management
+0001135730  # D.E. Shaw
+0001179256  # Two Sigma Investments
+0001541617  # Millennium Management
+0001037389  # Point72 Asset Management
+0001345471  # Coatue Management
+0001480138  # Baillie Gifford
+0001321655  # Tiger Global Management
+0001029160  # Soros Fund Management

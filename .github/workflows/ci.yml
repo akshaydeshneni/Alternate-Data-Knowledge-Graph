@@ -1,0 +1,67 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java 17 (PySpark requirement)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install package + dev deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint
+        run: |
+          ruff check pipelines tests
+          ruff format --check pipelines tests
+
+      - name: Unit tests
+        env:
+          PYSPARK_PYTHON: python
+          PYSPARK_DRIVER_PYTHON: python
+        run: pytest -q tests/unit
+
+  ontology-parse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install rdflib pyshacl
+      - name: Parse ontology + shapes
+        run: |
+          python - <<'PY'
+          import rdflib, pyshacl, pathlib
+          for p in ["ontology/altdata.ttl", "ontology/prefixes.ttl"]:
+              rdflib.Graph().parse(p, format="turtle")
+              print("ok:", p)
+          shapes = pathlib.Path("ontology/shapes.ttl").read_text()
+          conforms, _, msg = pyshacl.validate(
+              data_graph=rdflib.Graph(),
+              shacl_graph=shapes, shacl_graph_format="turtle",
+              inference="rdfs", advanced=True,
+          )
+          assert conforms, msg
+          print("shapes.ttl conforms")
+          PY

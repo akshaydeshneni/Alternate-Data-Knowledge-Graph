@@ -1,0 +1,188 @@
+@prefix rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:        <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:    <http://purl.org/dc/terms/> .
+@prefix prov:       <http://www.w3.org/ns/prov#> .
+@prefix altdata:    <https://akshaydeshneni.github.io/altdata-kg/ontology#> .
+
+@prefix fibo-fnd-arr-doc:  <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Documents/> .
+@prefix fibo-fnd-pty-pty:  <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Parties/> .
+@prefix fibo-fnd-org-fm:   <https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/> .
+@prefix fibo-fnd-plc-loc:  <https://spec.edmcouncil.org/fibo/ontology/FND/Places/Locations/> .
+@prefix fibo-be-le-lp:     <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+@prefix fibo-be-corp-corp: <https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/> .
+@prefix fibo-fbc-pas-fpas: <https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/FinancialProductsAndServices/> .
+@prefix fibo-fbc-pas-caa:  <https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/> .
+
+altdata: a owl:Ontology ;
+    dcterms:title "Alternate-Data Knowledge Graph Ontology" ;
+    dcterms:description "Project ontology extending FIBO 2025-Q4 to model alternate-data sources (filings, insider transactions, holdings, news/sentiment, contract awards, supply-chain facilities) for the semiconductor industry." ;
+    owl:versionInfo "0.1.0" .
+
+#####################################################################
+# Industry tagging (used to label the semi universe)
+#####################################################################
+
+altdata:SemiconductorCompany a owl:Class ;
+    rdfs:subClassOf fibo-be-le-lp:LegalEntity ;
+    rdfs:label "Semiconductor Company" ;
+    rdfs:comment "A LegalEntity that designs, manufactures, packages, tests, or supplies equipment to the semiconductor industry." .
+
+altdata:segment a owl:DatatypeProperty ;
+    rdfs:domain altdata:SemiconductorCompany ;
+    rdfs:range  xsd:string ;
+    rdfs:comment "One of: Designer, Foundry, IDM, Equipment, Materials, OSAT, EDA." .
+
+altdata:subsegment a owl:DatatypeProperty ;
+    rdfs:domain altdata:SemiconductorCompany ;
+    rdfs:range  xsd:string ;
+    rdfs:comment "Finer-grained segment, e.g. Designer.GPU, Foundry.LeadingEdge." .
+
+#####################################################################
+# Filings (SEC)
+#####################################################################
+
+altdata:Filing a owl:Class ;
+    rdfs:subClassOf fibo-fnd-arr-doc:Document ;
+    rdfs:label "SEC Filing" .
+
+altdata:AnnualReport      a owl:Class ; rdfs:subClassOf altdata:Filing ; rdfs:label "10-K Annual Report" .
+altdata:QuarterlyReport   a owl:Class ; rdfs:subClassOf altdata:Filing ; rdfs:label "10-Q Quarterly Report" .
+altdata:CurrentReport     a owl:Class ; rdfs:subClassOf altdata:Filing ; rdfs:label "8-K Current Report" .
+altdata:InsiderFiling     a owl:Class ; rdfs:subClassOf altdata:Filing ; rdfs:label "Form 4 Insider Filing" .
+altdata:HoldingsFiling    a owl:Class ; rdfs:subClassOf altdata:Filing ; rdfs:label "13F-HR Holdings Filing" .
+
+altdata:cik          a owl:DatatypeProperty ; rdfs:range xsd:string .
+altdata:accession    a owl:DatatypeProperty ; rdfs:range xsd:string .
+altdata:formType     a owl:DatatypeProperty ; rdfs:range xsd:string .
+altdata:filedDate    a owl:DatatypeProperty ; rdfs:range xsd:date .
+altdata:primaryDocUrl a owl:DatatypeProperty ; rdfs:range xsd:anyURI .
+
+altdata:filedBy a owl:ObjectProperty ;
+    rdfs:domain altdata:Filing ;
+    rdfs:range  fibo-be-le-lp:LegalEntity .
+
+#####################################################################
+# Insider transactions (Form 4)
+#####################################################################
+
+altdata:InsiderTransaction a owl:Class ;
+    rdfs:subClassOf fibo-fbc-pas-fpas:FinancialProductOrService ;
+    rdfs:label "Insider Transaction (Form 4 line)" .
+
+altdata:transactionDate    a owl:DatatypeProperty ; rdfs:range xsd:date .
+altdata:transactionCode    a owl:DatatypeProperty ; rdfs:range xsd:string .
+altdata:transactionShares  a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+altdata:transactionPrice   a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+altdata:acquiredDisposed   a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+altdata:byInsider a owl:ObjectProperty ;
+    rdfs:domain altdata:InsiderTransaction ;
+    rdfs:range  fibo-fnd-pty-pty:Party .
+
+altdata:ofIssuer a owl:ObjectProperty ;
+    rdfs:domain altdata:InsiderTransaction ;
+    rdfs:range  fibo-be-le-lp:LegalEntity .
+
+#####################################################################
+# 13F holdings
+#####################################################################
+
+altdata:Holding a owl:Class ;
+    rdfs:subClassOf fibo-fbc-pas-caa:Account ;
+    rdfs:label "13F Holding (position)" .
+
+altdata:asOfDate     a owl:DatatypeProperty ; rdfs:range xsd:date .
+altdata:shares       a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+altdata:marketValue  a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+
+#####################################################################
+# News + sentiment
+#####################################################################
+
+altdata:NewsArticle a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "News Article (GDELT GKG record)" .
+
+altdata:gkgRecordId  a owl:DatatypeProperty ; rdfs:range xsd:string .
+altdata:sourceUrl    a owl:DatatypeProperty ; rdfs:range xsd:anyURI .
+altdata:publishedAt  a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+
+altdata:Signal a owl:Class ;
+    rdfs:label "Observed Signal" ;
+    rdfs:comment "Abstract root for any quantified observation derived from raw alternate data." .
+
+altdata:SentimentSignal a owl:Class ;
+    rdfs:subClassOf altdata:Signal ;
+    rdfs:label "Sentiment Signal" .
+
+altdata:tone     a owl:DatatypeProperty ; rdfs:range xsd:double .
+altdata:polarity a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+altdata:mentions a owl:ObjectProperty ;
+    rdfs:domain altdata:NewsArticle ;
+    rdfs:range  fibo-be-le-lp:LegalEntity .
+
+altdata:about a owl:ObjectProperty ;
+    rdfs:domain altdata:Signal ;
+    rdfs:range  fibo-be-le-lp:LegalEntity .
+
+#####################################################################
+# Federal contract awards (USAspending)
+#####################################################################
+
+altdata:ContractAward a owl:Class ;
+    rdfs:subClassOf fibo-fbc-pas-caa:Account ;
+    rdfs:label "Federal Contract Award" .
+
+altdata:naics                 a owl:DatatypeProperty ; rdfs:range xsd:string .
+altdata:psc                   a owl:DatatypeProperty ; rdfs:range xsd:string .
+altdata:totalObligated        a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+altdata:periodOfPerformanceStart a owl:DatatypeProperty ; rdfs:range xsd:date .
+
+altdata:awardedTo a owl:ObjectProperty ;
+    rdfs:domain altdata:ContractAward ;
+    rdfs:range  fibo-be-le-lp:LegalEntity .
+
+altdata:awardedBy a owl:ObjectProperty ;
+    rdfs:domain altdata:ContractAward ;
+    rdfs:range  fibo-fnd-org-fm:FormalOrganization .
+
+#####################################################################
+# Supply-chain (OpenSupplyHub)
+#####################################################################
+
+altdata:Facility a owl:Class ;
+    rdfs:subClassOf fibo-fnd-plc-loc:Location ;
+    rdfs:label "Production Facility" .
+
+altdata:osId    a owl:DatatypeProperty ; rdfs:range xsd:string .
+altdata:country a owl:DatatypeProperty ; rdfs:range xsd:string .
+altdata:lat     a owl:DatatypeProperty ; rdfs:range xsd:double .
+altdata:lon     a owl:DatatypeProperty ; rdfs:range xsd:double .
+
+altdata:operates a owl:ObjectProperty ;
+    rdfs:domain fibo-be-le-lp:LegalEntity ;
+    rdfs:range  altdata:Facility .
+
+altdata:suppliesTo a owl:ObjectProperty ;
+    rdfs:domain fibo-be-le-lp:LegalEntity ;
+    rdfs:range  fibo-be-le-lp:LegalEntity .
+
+altdata:hasParent a owl:ObjectProperty ;
+    rdfs:domain fibo-be-le-lp:LegalEntity ;
+    rdfs:range  fibo-be-le-lp:LegalEntity ;
+    rdfs:comment "GLEIF Level 2 relationship: direct or ultimate parent." .
+
+#####################################################################
+# Identifiers (datatype properties on LegalEntity)
+#####################################################################
+
+altdata:lei        a owl:DatatypeProperty ; rdfs:range xsd:string .
+altdata:ticker     a owl:DatatypeProperty ; rdfs:range xsd:string .
+altdata:legalName  a owl:DatatypeProperty ; rdfs:range xsd:string .
+altdata:jurisdiction a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+altdata:resolutionMethod     a owl:DatatypeProperty ; rdfs:range xsd:string .
+altdata:resolutionConfidence a owl:DatatypeProperty ; rdfs:range xsd:double .
