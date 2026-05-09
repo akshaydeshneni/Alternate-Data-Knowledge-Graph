@@ -1,0 +1,21 @@
+Description:           Master Index of EDGAR Dissemination Feed
+Last Data Received:    March 31, 2025
+Comments:              webmaster@sec.gov
+Anonymous FTP:         ftp://ftp.sec.gov/edgar/
+
+
+
+CIK|Company Name|Form Type|Date Filed|Filename
+--------------------------------------------------------------------------------
+1045810|NVIDIA CORP|10-K|2025-02-26|edgar/data/1045810/0001045810-25-000007-index.htm
+1045810|NVIDIA CORP|10-Q|2025-05-21|edgar/data/1045810/0001045810-25-000020-index.htm
+1045810|NVIDIA CORP|8-K|2025-02-26|edgar/data/1045810/0001045810-25-000008-index.htm
+2488|ADVANCED MICRO DEVICES INC|10-K|2025-02-04|edgar/data/2488/0000002488-25-000004-index.htm
+2488|ADVANCED MICRO DEVICES INC|10-Q|2025-05-06|edgar/data/2488/0000002488-25-000010-index.htm
+50863|INTEL CORP|10-K|2025-01-31|edgar/data/50863/0000050863-25-000003-index.htm
+50863|INTEL CORP|8-K|2025-03-12|edgar/data/50863/0000050863-25-000020-index.htm
+6951|APPLIED MATERIALS INC|10-K|2024-12-13|edgar/data/6951/0000006951-24-000050-index.htm
+6951|APPLIED MATERIALS INC|10-Q|2025-02-21|edgar/data/6951/0000006951-25-000007-index.htm
+707549|LAM RESEARCH CORP|10-Q|2025-01-30|edgar/data/707549/0000707549-25-000004-index.htm
+319201|KLA CORP|10-Q|2025-01-30|edgar/data/319201/0000319201-25-000005-index.htm
+1730168|BROADCOM INC|10-Q|2025-03-13|edgar/data/1730168/0001730168-25-000018-index.htm

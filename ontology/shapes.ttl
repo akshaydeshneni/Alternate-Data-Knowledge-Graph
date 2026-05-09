@@ -1,0 +1,166 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix altdata: <https://akshaydeshneni.github.io/altdata-kg/ontology#> .
+@prefix fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+@prefix fibo-fnd-pty-pty: <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Parties/> .
+
+altdata:LegalEntityShape a sh:NodeShape ;
+    sh:targetClass fibo-be-le-lp:LegalEntity ;
+    sh:property [
+        sh:path altdata:lei ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[A-Z0-9]{18}[0-9]{2}$" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "LEI must be 20 chars matching ISO 17442 (18 alnum + 2 check digits)."
+    ] ;
+    sh:property [
+        sh:path altdata:legalName ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:minCount 1
+    ] .
+
+altdata:SemiCompanyShape a sh:NodeShape ;
+    sh:targetClass altdata:SemiconductorCompany ;
+    sh:property [
+        sh:path altdata:segment ;
+        sh:in ( "Designer" "Foundry" "IDM" "Equipment" "Materials" "OSAT" "EDA" ) ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] .
+
+altdata:FilingShape a sh:NodeShape ;
+    sh:targetClass altdata:Filing ;
+    sh:property [
+        sh:path altdata:cik ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[0-9]{10}$" ;
+        sh:minCount 1
+    ] ;
+    sh:property [
+        sh:path altdata:formType ;
+        sh:in ( "10-K" "10-K/A" "10-Q" "10-Q/A" "8-K" "8-K/A" "4" "4/A" "13F-HR" "13F-HR/A" ) ;
+        sh:minCount 1
+    ] ;
+    sh:property [
+        sh:path altdata:filedDate ;
+        sh:datatype xsd:date ;
+        sh:minCount 1
+    ] ;
+    sh:property [
+        sh:path altdata:accession ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[0-9]{10}-[0-9]{2}-[0-9]{6}$" ;
+        sh:minCount 1
+    ] ;
+    sh:property [
+        sh:path altdata:filedBy ;
+        sh:class fibo-be-le-lp:LegalEntity ;
+        sh:minCount 1
+    ] .
+
+altdata:InsiderTransactionShape a sh:NodeShape ;
+    sh:targetClass altdata:InsiderTransaction ;
+    sh:property [ sh:path altdata:transactionDate ; sh:datatype xsd:date ; sh:minCount 1 ] ;
+    sh:property [
+        sh:path altdata:transactionShares ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:minCount 1
+    ] ;
+    sh:property [
+        sh:path altdata:acquiredDisposed ;
+        sh:in ( "A" "D" ) ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path altdata:transactionCode ;
+        sh:in ( "P" "S" "A" "D" "F" "M" "G" "I" "J" "K" "L" "U" "V" "W" "X" "Z" "C" "E" "H" "O" "T" "Y" ) ;
+        sh:minCount 1
+    ] .
+
+altdata:HoldingShape a sh:NodeShape ;
+    sh:targetClass altdata:Holding ;
+    sh:property [ sh:path altdata:asOfDate ; sh:datatype xsd:date ; sh:minCount 1 ] ;
+    sh:property [
+        sh:path altdata:shares ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:minCount 1
+    ] ;
+    sh:property [
+        sh:path altdata:marketValue ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0
+    ] .
+
+altdata:SentimentSignalShape a sh:NodeShape ;
+    sh:targetClass altdata:SentimentSignal ;
+    sh:property [
+        sh:path altdata:tone ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive -100.0 ;
+        sh:maxInclusive  100.0 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path altdata:asOfDate ;
+        sh:datatype xsd:date ;
+        sh:minCount 1
+    ] ;
+    sh:property [
+        sh:path altdata:about ;
+        sh:class fibo-be-le-lp:LegalEntity ;
+        sh:minCount 1
+    ] .
+
+altdata:NewsArticleShape a sh:NodeShape ;
+    sh:targetClass altdata:NewsArticle ;
+    sh:property [ sh:path altdata:gkgRecordId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path altdata:sourceUrl   ; sh:datatype xsd:anyURI ; sh:minCount 1 ] ;
+    sh:property [ sh:path altdata:publishedAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ] .
+
+altdata:ContractAwardShape a sh:NodeShape ;
+    sh:targetClass altdata:ContractAward ;
+    sh:property [
+        sh:path altdata:naics ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[0-9]{6}$" ;
+        sh:minCount 1
+    ] ;
+    sh:property [
+        sh:path altdata:totalObligated ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:minCount 1
+    ] ;
+    sh:property [
+        sh:path altdata:periodOfPerformanceStart ;
+        sh:datatype xsd:date ;
+        sh:minCount 1
+    ] ;
+    sh:property [
+        sh:path altdata:awardedTo ;
+        sh:class fibo-be-le-lp:LegalEntity ;
+        sh:minCount 1
+    ] .
+
+altdata:FacilityShape a sh:NodeShape ;
+    sh:targetClass altdata:Facility ;
+    sh:property [ sh:path altdata:osId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path altdata:country ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[A-Z]{2}$" ;
+        sh:minCount 1
+    ] ;
+    sh:property [
+        sh:path altdata:lat ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive -90.0 ; sh:maxInclusive 90.0
+    ] ;
+    sh:property [
+        sh:path altdata:lon ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive -180.0 ; sh:maxInclusive 180.0
+    ] .
