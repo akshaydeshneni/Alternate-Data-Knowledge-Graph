@@ -2,6 +2,8 @@
 
 A FIBO-aligned knowledge graph for the **semiconductor industry**, built from open alternate-data sources, validated with SHACL, and loaded into Neo4j via the Neo4j Spark Connector.
 
+[`AltData-KG-Semiconductors.pptx`](AltData-KG-Semiconductors.pptx) — open in PowerPoint, Keynote, or Google Slides.
+
 > 📘 Full project documentation: [docs/PROJECT.md](docs/PROJECT.md). For a one-shot end-to-end run, jump to [§5 How to run](docs/PROJECT.md#5-how-to-run) or just `cp .env.example .env && $EDITOR .env && make bootstrap`.
 
 The graph answers questions like:
